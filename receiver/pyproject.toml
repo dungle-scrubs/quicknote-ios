@@ -1,0 +1,28 @@
+[project]
+name = "quicknote-receiver"
+version = "0.1.0"
+description = "Loopback receiver that turns one Quicknote capture into one Markdown note."
+requires-python = ">=3.13"
+dependencies = ["aiohttp>=3.12"]
+
+[project.scripts]
+quicknote-receiver = "quicknote_receiver.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-aiohttp>=1.1", "mypy>=1.15"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quicknote_receiver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]

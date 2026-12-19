@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+*.xcuserstate
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.m4a
+*.wav
+*.aiff
+*.bin
+receiver.toml

@@ -1,0 +1,43 @@
+{
+  "protocol": 1,
+  "maxBodyBytes": 16777216,
+  "request": {
+    "method": "PUT",
+    "path": "/v1/captures/3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13",
+    "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13",
+    "capturedAt": "2026-10-16T09:41:07Z",
+    "capturedAtUnixSeconds": 1792143667,
+    "bodyUTF8": "abc",
+    "headers": {
+      "Content-Type": "audio/mp4",
+      "Quicknote-Protocol": "1",
+      "Quicknote-Capture-Time": "2026-10-16T09:41:07Z",
+      "Quicknote-Content-SHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+  },
+  "completed": {
+    "status": 200,
+    "body": {
+      "protocol": 1,
+      "status": "completed",
+      "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13",
+      "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "note": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13.md"
+    }
+  },
+  "notCompleted": [
+    {"name": "another capture", "status": 200, "body": {"protocol": 1, "status": "completed", "captureId": "00000000-0000-4000-8000-000000000000", "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "note": "00000000-0000-4000-8000-000000000000.md"}},
+    {"name": "other digest", "status": 200, "body": {"protocol": 1, "status": "completed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "contentSHA256": "0000000000000000000000000000000000000000000000000000000000000000", "note": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13.md"}},
+    {"name": "short note name", "status": 200, "body": {"protocol": 1, "status": "completed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "note": "3f2c8a1e.md"}},
+    {"name": "received only", "status": 202, "body": {"protocol": 1, "status": "received", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13"}},
+    {"name": "completed body on 202", "status": 202, "body": {"protocol": 1, "status": "completed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "note": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13.md"}},
+    {"name": "future protocol", "status": 200, "body": {"protocol": 2, "status": "completed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "note": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13.md"}},
+    {"name": "missing note", "status": 200, "body": {"protocol": 1, "status": "completed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "contentSHA256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}}
+  ],
+  "failures": [
+    {"status": 409, "body": {"protocol": 1, "status": "failed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "error": "conflict", "retryable": false}},
+    {"status": 502, "body": {"protocol": 1, "status": "failed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "error": "processing_failed", "retryable": true}},
+    {"status": 503, "body": {"protocol": 1, "status": "failed", "captureId": "3f2c8a1e-6b7d-4c9a-9e21-5d4b7a8c0f13", "error": "busy", "retryable": true}},
+    {"status": 403, "body": {"protocol": 1, "status": "failed", "captureId": null, "error": "forbidden", "retryable": false}}
+  ]
+}
